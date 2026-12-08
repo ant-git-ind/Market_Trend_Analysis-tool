@@ -1,0 +1,31 @@
+table category_translation
+	lineageTag: 83b3f99d-8c30-45bb-9651-fbb6d9d48e3c
+
+	column product_category_name
+		dataType: string
+		lineageTag: 0157882e-a01b-4ae8-b6f9-8256a9c25bc0
+		summarizeBy: none
+		sourceColumn: product_category_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_category_name_english
+		dataType: string
+		lineageTag: 404dfc11-8749-4af1-a1cd-474df0e99b97
+		summarizeBy: none
+		sourceColumn: product_category_name_english
+
+		annotation SummarizationSetBy = Automatic
+
+	partition category_translation = m
+		mode: import
+		source =
+				let
+				    Source = Odbc.DataSource("dsn=OlistAnalytics", [HierarchicalNavigation=true]),
+				    olist_analytics_Database = Source{[Name="olist_analytics",Kind="Database"]}[Data],
+				    category_translation_Table = olist_analytics_Database{[Name="category_translation",Kind="Table"]}[Data]
+				in
+				    category_translation_Table
+
+	annotation PBI_ResultType = Table
+

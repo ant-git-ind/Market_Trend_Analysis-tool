@@ -1,0 +1,113 @@
+relationship e6eb356c-6cf5-4994-b1f0-e4852c8a349f
+	joinOnDateBehavior: datePartOnly
+	fromColumn: vw_customer_behaviour.first_purchase
+	toColumn: LocalDateTable_abb9887b-a26d-4009-87ef-d963976b3c23.Date
+
+relationship 7066997e-05a5-424c-9968-09aec8c54600
+	joinOnDateBehavior: datePartOnly
+	fromColumn: vw_customer_behaviour.last_purchase
+	toColumn: LocalDateTable_9481c44a-f7ff-444b-9575-89882527719b.Date
+
+relationship 384e82f9-57be-4672-aa51-d200936397c2
+	joinOnDateBehavior: datePartOnly
+	fromColumn: vw_delivery_performance.order_purchase_timestamp
+	toColumn: LocalDateTable_083e909c-3c4a-49e7-b817-f8441ba48206.Date
+
+relationship 66dfec5d-eb37-4d76-8ee5-823cdf98b3b1
+	joinOnDateBehavior: datePartOnly
+	fromColumn: vw_delivery_performance.order_delivered_customer_date
+	toColumn: LocalDateTable_43e1c2bd-323f-4116-9fd5-aa51483015b7.Date
+
+relationship d64cff89-ae57-4c81-95e4-5f590a9bd31b
+	joinOnDateBehavior: datePartOnly
+	fromColumn: vw_delivery_performance.order_estimated_delivery_date
+	toColumn: LocalDateTable_94bd27e5-6aac-4256-98ef-fc26d8ef53f6.Date
+
+relationship 3e3f2caa-cbf5-4643-a727-7b0bfed1a62b
+	joinOnDateBehavior: datePartOnly
+	fromColumn: vw_price_fluctuations.purchase_month
+	toColumn: LocalDateTable_247be563-edba-4088-b0ca-b297be1ec4b4.Date
+
+relationship 47ba4918-0d04-4a68-9bc2-4f8bc8cff8e8
+	joinOnDateBehavior: datePartOnly
+	fromColumn: vw_sales_overview.purchase_date
+	toColumn: LocalDateTable_ed086fa0-0810-43ac-8c3d-d15f707cc14b.Date
+
+relationship 26b6a603-b6d4-401e-a09e-e1d098b917aa
+	joinOnDateBehavior: datePartOnly
+	fromColumn: order_items.shipping_limit_date
+	toColumn: LocalDateTable_6beb622e-8b5b-4bec-a264-be4b12e7f668.Date
+
+relationship 64d025c8-e9e3-4f75-9ede-acb7e5d7e36b
+	joinOnDateBehavior: datePartOnly
+	fromColumn: orders.order_purchase_timestamp
+	toColumn: LocalDateTable_115a0407-2cff-4f77-8398-8427422d6c7b.Date
+
+relationship 4633c815-656c-4f75-9d27-f5500e0eb9df
+	joinOnDateBehavior: datePartOnly
+	fromColumn: orders.order_approved_at
+	toColumn: LocalDateTable_9cd27a86-4dc8-4b1b-8fbb-c1c4176508bf.Date
+
+relationship 6a6c5b0a-8525-4333-8a34-84411a4bb417
+	joinOnDateBehavior: datePartOnly
+	fromColumn: orders.order_delivered_carrier_date
+	toColumn: LocalDateTable_0389bdb5-6d5e-427b-82c2-1ec8de0b5ae6.Date
+
+relationship 210ad88f-5512-4311-bc37-1e2012622b0e
+	joinOnDateBehavior: datePartOnly
+	fromColumn: orders.order_delivered_customer_date
+	toColumn: LocalDateTable_9678fe2c-ee4b-4194-8a9c-7c999a949248.Date
+
+relationship 4eae2886-0952-4014-b0c8-e55eb0aa43e4
+	joinOnDateBehavior: datePartOnly
+	fromColumn: orders.order_estimated_delivery_date
+	toColumn: LocalDateTable_0c6b471a-9023-44e8-867c-d665df3feea7.Date
+
+relationship 37b4663a-4558-4832-ac03-7f87ccb3d190
+	joinOnDateBehavior: datePartOnly
+	fromColumn: reviews.review_creation_date
+	toColumn: LocalDateTable_3378e2b4-7aab-44c7-b111-a1fdcee2b109.Date
+
+relationship 7b90c041-c5ef-4cc6-8496-8491cb57fdb8
+	joinOnDateBehavior: datePartOnly
+	fromColumn: reviews.review_answer_timestamp
+	toColumn: LocalDateTable_d5a29a64-c6aa-444c-9024-44e4c5c4f706.Date
+
+relationship 710eaff5-b8c9-4eab-b86a-a57163427f05
+	fromColumn: order_items.order_id
+	toColumn: orders.order_id
+
+	annotation PBI_IsFromSource = FS
+
+relationship e559b464-3ef6-4e24-8fa5-fd92965cbf43
+	fromColumn: order_items.product_id
+	toColumn: products.product_id
+
+	annotation PBI_IsFromSource = FS
+
+relationship 981872c8-698b-4027-a19f-cb34ad5f0b69
+	fromColumn: order_items.seller_id
+	toColumn: sellers.seller_id
+
+	annotation PBI_IsFromSource = FS
+
+relationship 7a16c7b4-8731-4ad2-a75a-3ce169a2e996
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: orders.customer_id
+	toColumn: customers.customer_id
+
+	annotation PBI_IsFromSource = FS
+
+relationship 07311cf4-edc9-4153-95b1-8da56eb5d7bb
+	fromColumn: payments.order_id
+	toColumn: orders.order_id
+
+	annotation PBI_IsFromSource = FS
+
+relationship 2a2ae16e-934f-4bd3-930f-0e2c0611f371
+	fromColumn: reviews.order_id
+	toColumn: orders.order_id
+
+	annotation PBI_IsFromSource = FS
+

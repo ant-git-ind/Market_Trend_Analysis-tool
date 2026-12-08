@@ -1,0 +1,109 @@
+table orders
+	lineageTag: f83b1c41-8ef0-4563-a5fa-a11238ae3fa8
+
+	column order_id
+		dataType: string
+		lineageTag: 37d5707c-7ea0-4f2a-a30f-ac5292defee8
+		summarizeBy: none
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_id
+		dataType: string
+		lineageTag: e83e876e-3737-475d-a59f-bcfb006fa7f2
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_status
+		dataType: string
+		lineageTag: 336464fb-dd3d-434a-8c20-a9cf8b9ddb64
+		summarizeBy: none
+		sourceColumn: order_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_purchase_timestamp
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 3d52e2a9-10c6-4d11-8fdb-8ee1ccae7ef3
+		summarizeBy: none
+		sourceColumn: order_purchase_timestamp
+
+		variation Variation
+			isDefault
+			relationship: 64d025c8-e9e3-4f75-9ede-acb7e5d7e36b
+			defaultHierarchy: LocalDateTable_115a0407-2cff-4f77-8398-8427422d6c7b.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_approved_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 8dca8cf9-7bee-4cec-b1d1-210960f8ef6d
+		summarizeBy: none
+		sourceColumn: order_approved_at
+
+		variation Variation
+			isDefault
+			relationship: 4633c815-656c-4f75-9d27-f5500e0eb9df
+			defaultHierarchy: LocalDateTable_9cd27a86-4dc8-4b1b-8fbb-c1c4176508bf.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_delivered_carrier_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 6384fec7-89b4-4d92-929d-20dee2a80a38
+		summarizeBy: none
+		sourceColumn: order_delivered_carrier_date
+
+		variation Variation
+			isDefault
+			relationship: 6a6c5b0a-8525-4333-8a34-84411a4bb417
+			defaultHierarchy: LocalDateTable_0389bdb5-6d5e-427b-82c2-1ec8de0b5ae6.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_delivered_customer_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: d602fbbb-7602-497c-99c4-3c6d5281e7f1
+		summarizeBy: none
+		sourceColumn: order_delivered_customer_date
+
+		variation Variation
+			isDefault
+			relationship: 210ad88f-5512-4311-bc37-1e2012622b0e
+			defaultHierarchy: LocalDateTable_9678fe2c-ee4b-4194-8a9c-7c999a949248.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_estimated_delivery_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: fc8db7a7-e470-4dcc-a3eb-e1becb77c471
+		summarizeBy: none
+		sourceColumn: order_estimated_delivery_date
+
+		variation Variation
+			isDefault
+			relationship: 4eae2886-0952-4014-b0c8-e55eb0aa43e4
+			defaultHierarchy: LocalDateTable_0c6b471a-9023-44e8-867c-d665df3feea7.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition orders = m
+		mode: import
+		source =
+				let
+				    Source = Odbc.DataSource("dsn=OlistAnalytics", [HierarchicalNavigation=true]),
+				    olist_analytics_Database = Source{[Name="olist_analytics",Kind="Database"]}[Data],
+				    orders_Table = olist_analytics_Database{[Name="orders",Kind="Table"]}[Data]
+				in
+				    orders_Table
+
+	annotation PBI_ResultType = Table
+

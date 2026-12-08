@@ -1,0 +1,79 @@
+table vw_product_behaviour
+	lineageTag: 2dc521ca-da1f-46d9-8863-043c917dfdb5
+
+	column category
+		dataType: string
+		lineageTag: 5a98aa4f-003c-404d-9721-948689cbd658
+		summarizeBy: none
+		sourceColumn: category
+
+		annotation SummarizationSetBy = Automatic
+
+	column units_sold
+		dataType: int64
+		formatString: 0
+		lineageTag: 3e1fe578-545d-4500-89e9-f1e8bcd48de5
+		summarizeBy: sum
+		sourceColumn: units_sold
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_orders
+		dataType: int64
+		formatString: 0
+		lineageTag: 785e6ce6-324d-4799-bce4-11bbda96f18d
+		summarizeBy: sum
+		sourceColumn: total_orders
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_revenue
+		dataType: double
+		lineageTag: 7b9232a7-e5a3-473c-b390-7301bb5a6cef
+		summarizeBy: sum
+		sourceColumn: total_revenue
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column average_price
+		dataType: double
+		lineageTag: 61d6fed0-9344-4b7d-a583-ce4949e98820
+		summarizeBy: sum
+		sourceColumn: average_price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column minimum_price
+		dataType: double
+		lineageTag: cf00a7fa-d339-4701-80da-1ea51d8c01b7
+		summarizeBy: sum
+		sourceColumn: minimum_price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column maximum_price
+		dataType: double
+		lineageTag: 48e3bc7c-d8a2-41e7-a5b2-076414c94c17
+		summarizeBy: sum
+		sourceColumn: maximum_price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition vw_product_behaviour = m
+		mode: import
+		source =
+				let
+				    Source = Odbc.DataSource("dsn=OlistAnalytics", [HierarchicalNavigation=true]),
+				    olist_analytics_Database = Source{[Name="olist_analytics",Kind="Database"]}[Data],
+				    vw_product_behaviour_View = olist_analytics_Database{[Name="vw_product_behaviour",Kind="View"]}[Data]
+				in
+				    vw_product_behaviour_View
+

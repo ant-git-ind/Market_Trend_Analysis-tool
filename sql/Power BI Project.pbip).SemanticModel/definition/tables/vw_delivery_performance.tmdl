@@ -1,0 +1,107 @@
+table vw_delivery_performance
+	lineageTag: 7f5e4314-efb0-4944-9d91-e95e6befebb5
+
+	column order_id
+		dataType: string
+		lineageTag: 14f4ec53-7e8b-4643-9035-ba7366ab0aa8
+		summarizeBy: none
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_state
+		dataType: string
+		lineageTag: 529b5f8b-1ee0-40e5-8a0e-3a3dd5b35873
+		summarizeBy: none
+		sourceColumn: customer_state
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_purchase_timestamp
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: c981823c-1adb-4190-8759-3341b6285636
+		summarizeBy: none
+		sourceColumn: order_purchase_timestamp
+
+		variation Variation
+			isDefault
+			relationship: 384e82f9-57be-4672-aa51-d200936397c2
+			defaultHierarchy: LocalDateTable_083e909c-3c4a-49e7-b817-f8441ba48206.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_delivered_customer_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 427b9e73-f54c-492e-911d-81689e7da267
+		summarizeBy: none
+		sourceColumn: order_delivered_customer_date
+
+		variation Variation
+			isDefault
+			relationship: 66dfec5d-eb37-4d76-8ee5-823cdf98b3b1
+			defaultHierarchy: LocalDateTable_43e1c2bd-323f-4116-9fd5-aa51483015b7.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_estimated_delivery_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: d2b8c730-0161-42db-bb5e-c96bbc8b686e
+		summarizeBy: none
+		sourceColumn: order_estimated_delivery_date
+
+		variation Variation
+			isDefault
+			relationship: d64cff89-ae57-4c81-95e4-5f590a9bd31b
+			defaultHierarchy: LocalDateTable_94bd27e5-6aac-4256-98ef-fc26d8ef53f6.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column delivery_days
+		dataType: int64
+		formatString: 0
+		lineageTag: a9ef0d19-6e8b-4710-a436-35057e956a3e
+		summarizeBy: sum
+		sourceColumn: delivery_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column delay_days
+		dataType: int64
+		formatString: 0
+		lineageTag: 9f8f39b7-16a8-4e38-aee8-2cfdd48ba0ec
+		summarizeBy: sum
+		sourceColumn: delay_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column delivery_status
+		dataType: string
+		lineageTag: ad62d057-ccdd-42cb-b06c-37c75be5f847
+		summarizeBy: none
+		sourceColumn: delivery_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column average_review_score
+		dataType: double
+		lineageTag: 26101a94-4a62-4ec7-895c-5584e9281124
+		summarizeBy: sum
+		sourceColumn: average_review_score
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition vw_delivery_performance = m
+		mode: import
+		source =
+				let
+				    Source = Odbc.DataSource("dsn=OlistAnalytics", [HierarchicalNavigation=true]),
+				    olist_analytics_Database = Source{[Name="olist_analytics",Kind="Database"]}[Data],
+				    vw_delivery_performance_View = olist_analytics_Database{[Name="vw_delivery_performance",Kind="View"]}[Data]
+				in
+				    vw_delivery_performance_View
+

@@ -1,0 +1,94 @@
+table products
+	lineageTag: 1564b537-4a01-4df7-9845-00103a03f7f1
+
+	column product_id
+		dataType: string
+		lineageTag: f6d7711a-af48-4195-81f6-2ca44fb33b82
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_category_name
+		dataType: string
+		lineageTag: 1e22328e-bf86-40e9-b8be-6ae10994665d
+		summarizeBy: none
+		sourceColumn: product_category_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_name_lenght
+		dataType: int64
+		formatString: 0
+		lineageTag: c726ed93-de8d-401a-96a0-c238671c51da
+		summarizeBy: none
+		sourceColumn: product_name_lenght
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_description_lenght
+		dataType: int64
+		formatString: 0
+		lineageTag: 68e0ac2f-f55c-4eb0-a2f9-653842af1c37
+		summarizeBy: none
+		sourceColumn: product_description_lenght
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_photos_qty
+		dataType: int64
+		formatString: 0
+		lineageTag: 3f82ec6a-e2d3-444d-8d0e-32ab79b338c7
+		summarizeBy: none
+		sourceColumn: product_photos_qty
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_weight_g
+		dataType: int64
+		formatString: 0
+		lineageTag: 50fc3560-3b38-451c-9d17-1624fa1d3042
+		summarizeBy: none
+		sourceColumn: product_weight_g
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_length_cm
+		dataType: int64
+		formatString: 0
+		lineageTag: 7873005f-40be-4bcc-bb79-09a1869e563d
+		summarizeBy: none
+		sourceColumn: product_length_cm
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_height_cm
+		dataType: int64
+		formatString: 0
+		lineageTag: 2bab9cbf-77c7-4551-9c96-af78bb634a8a
+		summarizeBy: none
+		sourceColumn: product_height_cm
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_width_cm
+		dataType: int64
+		formatString: 0
+		lineageTag: a0001f7e-38ec-44e2-85a3-58db3e392d74
+		summarizeBy: none
+		sourceColumn: product_width_cm
+
+		annotation SummarizationSetBy = Automatic
+
+	partition products = m
+		mode: import
+		source =
+				let
+				    Source = Odbc.DataSource("dsn=OlistAnalytics", [HierarchicalNavigation=true]),
+				    olist_analytics_Database = Source{[Name="olist_analytics",Kind="Database"]}[Data],
+				    products_Table = olist_analytics_Database{[Name="products",Kind="Table"]}[Data]
+				in
+				    products_Table
+
+	annotation PBI_ResultType = Table
+

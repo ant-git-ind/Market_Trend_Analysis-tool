@@ -1,0 +1,193 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "5e9c1db74f3b4bdda91e",
+  "position": {
+    "x": 24,
+    "y": 548,
+    "z": 2000,
+    "width": 1872,
+    "height": 504,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "vw_product_behaviour"
+                    }
+                  },
+                  "Property": "category"
+                }
+              },
+              "queryRef": "vw_product_behaviour.category",
+              "nativeQueryRef": "category"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "vw_product_behaviour"
+                    }
+                  },
+                  "Property": "units_sold"
+                }
+              },
+              "queryRef": "vw_product_behaviour.units_sold",
+              "nativeQueryRef": "units_sold"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "vw_product_behaviour"
+                    }
+                  },
+                  "Property": "total_orders"
+                }
+              },
+              "queryRef": "vw_product_behaviour.total_orders",
+              "nativeQueryRef": "total_orders"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "vw_product_behaviour"
+                    }
+                  },
+                  "Property": "total_revenue"
+                }
+              },
+              "queryRef": "vw_product_behaviour.total_revenue",
+              "nativeQueryRef": "total_revenue"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "vw_product_behaviour"
+                    }
+                  },
+                  "Property": "average_price"
+                }
+              },
+              "queryRef": "vw_product_behaviour.average_price",
+              "nativeQueryRef": "average_price"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "vw_product_behaviour"
+                    }
+                  },
+                  "Property": "minimum_price"
+                }
+              },
+              "queryRef": "vw_product_behaviour.minimum_price",
+              "nativeQueryRef": "minimum_price"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "vw_product_behaviour"
+                    }
+                  },
+                  "Property": "maximum_price"
+                }
+              },
+              "queryRef": "vw_product_behaviour.maximum_price",
+              "nativeQueryRef": "maximum_price"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Product category statistics'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "16D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#192535'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
